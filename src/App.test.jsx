@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import PackingList from "./Components/PackingList";
 import Stats from "./Components/Stats";
@@ -9,6 +9,10 @@ let user;
 
 beforeEach(() => {
   user = userEvent.setup();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 const stats = () => screen.getByRole("contentinfo");
@@ -37,6 +41,25 @@ describe("items", () => {
     expect(listedItems()).toEqual(["3 Socks"]);
     expect(itemInput()).toHaveValue("");
     expect(quantity).toHaveValue("1");
+  });
+
+  it("trims the description and ignores a blank one", async () => {
+    render(<App />);
+    await addItems("   ");
+    expect(listedItems()).toEqual([]);
+
+    await user.clear(itemInput());
+    await addItems("  Socks  ");
+    expect(listedItems()).toEqual(["1 Socks"]);
+  });
+
+  it("keeps items apart that are added at the same moment", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(1);
+    render(<App />);
+    await addItems("Socks", "Passport");
+
+    await user.click(screen.getByRole("button", { name: "Delete Socks" }));
+    expect(listedItems()).toEqual(["1 Passport"]);
   });
 
   it("packs, unpacks and deletes an item", async () => {
