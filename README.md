@@ -2,6 +2,8 @@
 
 A small packing list for your next trip, built as a **React** practice project.
 
+![Packing list with five items, two of them packed](./screenshots/desktop-view.png)
+
 ## Features
 
 - Add items with a quantity from 1 to 20
@@ -16,7 +18,7 @@ React 19, Vite and plain CSS. The tests use Vitest and Testing Library.
 
 ## Getting Started
 
-You need [Node.js](https://nodejs.org/) 24 and npm.
+You need [Node.js](https://nodejs.org/) 24 (24.15 or newer) and npm.
 
 ```bash
 git clone https://github.com/Haseeb-Akram928/Travel-list.git
