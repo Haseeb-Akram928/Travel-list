@@ -12,9 +12,8 @@ html {
 
 body {
   font-size: 2.4rem;
-  font-family: sans-serif;
   color: #5a3e2b;
-  font-family: "Quicksand";
+  font-family: "Quicksand", sans-serif;
   font-weight: 500;
 }
 
@@ -28,7 +27,7 @@ body {
 h1 {
   text-align: center;
   background-color: #f4a226;
-  font-family: "Monoton";
+  font-family: "Monoton", sans-serif;
   font-size: 8rem;
   text-transform: uppercase;
   font-weight: 400;
@@ -114,6 +113,10 @@ button:disabled {
   gap: 1.2rem;
 }
 
+.list li span {
+  overflow-wrap: anywhere;
+}
+
 input[type="checkbox"] {
   height: 2rem;
   width: 2rem;
@@ -134,4 +137,51 @@ input[type="checkbox"] {
   text-align: center;
   font-weight: 700;
   padding: 3.2rem 0;
+}
+
+/* Phones: smaller heading, and the form and actions wrap */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 4.8rem;
+    word-spacing: 10px;
+    letter-spacing: -3px;
+  }
+
+  .add-form {
+    flex-wrap: wrap;
+    padding: 2.8rem 1.6rem;
+  }
+
+  h3 {
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .add-form select,
+  .add-form input,
+  .add-form button {
+    padding: 1.2rem 1.6rem;
+  }
+
+  .add-form input {
+    flex: 1;
+    min-width: 18rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+  }
+
+  .actions button,
+  .actions select {
+    margin: 0;
+  }
+
+  .stats {
+    padding: 3.2rem 1.6rem;
+  }
 }
