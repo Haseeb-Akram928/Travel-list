@@ -140,13 +140,8 @@ input[type="checkbox"] {
 }
 
 /* Phones: smaller heading, and the form and actions wrap */
-@media (max-width: 640px) {
-  h1 {
-    font-size: 4.8rem;
-    word-spacing: 10px;
-    letter-spacing: -3px;
-  }
-
+/* The question moves above the form fields */
+@media (max-width: 960px) {
   .add-form {
     flex-wrap: wrap;
     padding: 2.8rem 1.6rem;
@@ -156,6 +151,14 @@ input[type="checkbox"] {
     width: 100%;
     margin-right: 0;
     text-align: center;
+  }
+}
+
+@media (max-width: 780px) {
+  h1 {
+    font-size: 4.8rem;
+    word-spacing: 10px;
+    letter-spacing: -3px;
   }
 
   .add-form select,
