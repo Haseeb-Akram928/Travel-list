@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
 import PackingList from "./Components/PackingList";
+import Stats from "./Components/Stats";
 
 let user;
 
@@ -81,5 +82,31 @@ describe("stats", () => {
     expect(stats()).toHaveTextContent(
       "Start adding some items to your packing list"
     );
+  });
+
+  it("counts the items and the packed ones", async () => {
+    render(<App />);
+    await addItems("Socks");
+    expect(stats()).toHaveTextContent(
+      "You have 1 item on your list, and you already packed 0 (0%)"
+    );
+
+    await addItems("Passport");
+    await user.click(checkbox("Socks"));
+    expect(stats()).toHaveTextContent(
+      "You have 2 items on your list, and you already packed 1 (50%)"
+    );
+
+    await user.click(checkbox("Passport"));
+    expect(stats()).toHaveTextContent("You have everything to go");
+  });
+
+  it("does not report a nearly packed list as complete", () => {
+    const items = Array.from({ length: 200 }, (_, id) => ({
+      id,
+      packed: id > 0,
+    }));
+    render(<Stats items={items} />);
+    expect(stats()).toHaveTextContent("you already packed 199 (99%)");
   });
 });
