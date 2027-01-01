@@ -50,7 +50,7 @@ export default function PackingList({
           <option value="description">Sort by description</option>
           <option value="packed">Sort by packed status</option>
         </select>
-        <button type="button" onClick={onClearList}>
+        <button type="button" onClick={onClearList} disabled={!items.length}>
           Clear list
         </button>
       </div>

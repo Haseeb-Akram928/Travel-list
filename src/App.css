@@ -65,6 +65,11 @@ input {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .add-form button {
   text-transform: uppercase;
   background-color: #76c7ad;

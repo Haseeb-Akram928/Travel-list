@@ -99,6 +99,31 @@ describe("items", () => {
   });
 });
 
+describe("clear list", () => {
+  const clearButton = () => screen.getByRole("button", { name: "Clear list" });
+
+  it("is only available when there is something to clear", async () => {
+    render(<App />);
+    expect(clearButton()).toBeDisabled();
+
+    await addItems("Socks");
+    expect(clearButton()).toBeEnabled();
+  });
+
+  it("asks for confirmation first", async () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(<App />);
+    await addItems("Socks", "Passport");
+
+    await user.click(clearButton());
+    expect(listedItems()).toHaveLength(2);
+
+    confirm.mockReturnValue(true);
+    await user.click(clearButton());
+    expect(listedItems()).toHaveLength(0);
+  });
+});
+
 describe("stats", () => {
   it("invites to add items while the list is empty", () => {
     render(<App />);
