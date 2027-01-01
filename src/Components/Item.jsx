@@ -3,13 +3,20 @@ export default function Item({ item, onDelete, onToggle }) {
     <li>
       <input
         type="checkbox"
-        value={item.packed}
+        aria-label={`Packed: ${item.description}`}
+        checked={item.packed}
         onChange={() => onToggle(item.id)}
       />
       <span style={item.packed ? { textDecoration: "line-through" } : {}}>
         {item.quantity} {item.description}
       </span>
-      <button onClick={() => onDelete(item.id)}>❌</button>
+      <button
+        type="button"
+        aria-label={`Delete ${item.description}`}
+        onClick={() => onDelete(item.id)}
+      >
+        ❌
+      </button>
     </li>
   );
 }

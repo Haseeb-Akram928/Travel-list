@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./App.css";
 import Logo from "./Components/Logo";
 import Form from "./Components/Form";
@@ -9,11 +9,18 @@ function App() {
   const [description, setDescription] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [items, setItems] = useState([]);
+  const nextId = useRef(1);
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!description) return;
-    const newItem = { description, quantity, packed: false, id: Date.now() };
+    const trimmedDescription = description.trim();
+    if (!trimmedDescription) return;
+    const newItem = {
+      description: trimmedDescription,
+      quantity,
+      packed: false,
+      id: nextId.current++,
+    };
     setItems((items) => [...items, newItem]);
     setDescription("");
     setQuantity(1);
