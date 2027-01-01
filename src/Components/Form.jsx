@@ -1,4 +1,3 @@
-import Item from "./Item";
 export default function Form({
   description,
   setDescription,
@@ -8,8 +7,9 @@ export default function Form({
 }) {
   return (
     <form className="add-form" onSubmit={handleSubmit}>
-      <h3>What do you need for 😍 trip?</h3>
+      <h3>What do you need for your 😍 trip?</h3>
       <select
+        aria-label="Quantity"
         value={quantity}
         onChange={(e) => setQuantity(Number(e.target.value))}
       >
@@ -21,6 +21,7 @@ export default function Form({
       </select>
       <input
         type="text"
+        aria-label="Item"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
